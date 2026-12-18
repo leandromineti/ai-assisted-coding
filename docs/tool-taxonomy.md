@@ -574,6 +574,12 @@ Two consequences a reasoner must carry:
    not build them to separate. This is the same confound README conclusion 2 records for
    benchmarks ("Codex CLI + GPT-5.5"), promoted from a measurement artifact to a structural
    property of the vendor.
+   *Qualified 2026-12-18:* the swap is possible wherever the weights are sold through an
+   API. [2026-freehand](../references/papers/2026-freehand.md) held GPT-6-astra and Claude
+   Opus 5.5 fixed and ran five harnesses under each (six on one benchmark). What it did not do is run
+   a first-party harness under another maker's weights: Codex, Claude Code and Gemini CLI
+   each appear only with their own maker's models (its Table 2), so the makers' harnesses
+   are compared with the portable ones, never with each other on the same weights.
 
 **Why this table is hand-kept, not generated** (and it is the one deliberate exception to
 rule 3 in this repo): the sharpest spanners are *closed* — Claude Code, cloud Codex, and

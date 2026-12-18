@@ -27,8 +27,14 @@ an assertion, and a finding that changed no note is an anecdote (methodology rul
    measurement — the rig fixed harness/task/environment and varied only the model
    (Sonnet 5 vs Haiku 4.5, n=5 each; see conclusion 10). The public-benchmark claim
    stands unchanged; what changed is that the isolation the field lacks is
-   demonstrably buildable at personal scale for ~$3. →
-   [`tools/1-models/README.md`](../tools/1-models/README.md)
+   demonstrably buildable at personal scale for ~$3.
+   **Qualified (2026-12-18):** one published study now does the isolation on public
+   benchmarks. It holds each of two frontier models fixed and swaps six harnesses this
+   repo tracks across five benchmarks, at pinned versions (Table 4 of the paper). The
+   headline stands for leaderboards, which still pair model and harness; it no longer
+   stands for the literature. The study is author-run and unreproduced. →
+   [`tools/1-models/README.md`](../tools/1-models/README.md) ·
+   [`references/papers/2026-freehand.md`](../references/papers/2026-freehand.md)
 3. **The extensions bucket (category 6; numbered 5 until the 2026-08-22 split) is "MCP plus vendor features," so far** (2026-07-28). Of five capability-
    extension types, only MCP has fully standardized; rules files are converging on a
    filename convention; hooks and subagent definitions remain harness-specific.
@@ -314,7 +320,13 @@ an assertion, and a finding that changed no note is an anecdote (methodology rul
     measurable subjects are the model+harness **bundle** (whose 7–14/23 run-to-run
     band is wider than most framework effects) and **artifact-level** framework value
     (conclusion 11). Caveats stated in the report: the Haiku grounding arm is n=1;
-    one check (t3c) went 0/20 with satisfiability unproven. →
+    one check (t3c) went 0/20 with satisfiability unproven.
+    **Independent support (2026-12-18):** a published harness-swap study finds the same
+    sign change in category 2. First-party harnesses beat a one-tool harness by 5.1 to
+    6.7 pp on three lower-tier models and lose to it by 2.5 to 7.6 pp on three frontier
+    ones (Terminal-Bench 4, 63 tasks; pooled interaction +11.0 pp, 95% CI +3.7 to +18.6).
+    Its lower tier includes Sonnet 5.5, so which tier absorbs a mechanism depends on the
+    task. Author-run; [`references/papers/2026-freehand.md`](../references/papers/2026-freehand.md). →
     [`experiments/03-minimal-harness/`](../experiments/03-minimal-harness/README.md) ·
     [`docs/category-2-program.md`](category-2-program.md)
 13. **The memory extensions sell to coding agents but benchmark on chat** (2026-08-18,
@@ -534,7 +546,15 @@ an assertion, and a finding that changed no note is an anecdote (methodology rul
     business shape rather than the product: Z.ai sells the GLM Coding Plan *into* other
     people's harnesses **and** ships ZCode, so first-party-harness and sell-into-everyone
     are not alternatives — which is the reading that would have to break for this
-    conclusion to weaken. →
+    conclusion to weaken.
+    **Qualified (2026-12-18): tuned against is not best for.** With the model held fixed,
+    a published study found a third-party harness outscoring the maker's own on both
+    frontier models it compared in full: Pi 60.1% and OpenCode 58.9% against Codex 57.9%
+    on GPT-6-astra, DeepSeek Harness 59.9% against Claude Code 58.8% on Claude Opus 5.5
+    (five-benchmark means, Figure 1 of the paper). On three lower-tier models the maker's
+    harness won. The count above is untouched; what goes is the inference that a
+    first-party harness is the safe default for its own strongest weights. Author-run;
+    [`references/papers/2026-freehand.md`](../references/papers/2026-freehand.md). →
     [`docs/tool-taxonomy.md`](tool-taxonomy.md) § Maker span ·
     [`tools/candidates.md`](../tools/candidates.md) (kimi-code, ZCode) ·
     [`tools/2-harnesses/claude-code.md`](../tools/2-harnesses/claude-code.md) ·
@@ -825,7 +845,15 @@ an assertion, and a finding that changed no note is an anecdote (methodology rul
     pressure every harness silently spends model calls on its own bookkeeping — a
     background token bill no list price names. And the near-universal shape means the
     real design positions live in the *stack and its defaults*, which is exactly the
-    per-mechanism fact the cells' comments carry and the enum deliberately does not. →
+    per-mechanism fact the cells' comments carry and the enum deliberately does not.
+    **A counter-instance is sighted, not settled (2026-12-18).** Freehand, a candidate in
+    [`tools/candidates.md`](../tools/candidates.md), is described by its paper as having
+    no harness-run compaction: the model edits its own history. No cell exists until it
+    is read at a pin, so the count above stands. The same paper's one ablation prices the
+    second implication: a 90% threshold summarizer in place of model-edited history cost
+    18% more on one benchmark (p < 0.001) and 5% on another (p = 0.132) at unchanged
+    score. [`references/papers/2026-freehand.md`](../references/papers/2026-freehand.md) ·
+    [issue #60](https://github.com/leandromineti/ai-assisted-coding/issues/60) →
     [ADR-0055](../adrs/0055-context-assembly-group.md) ·
     [`comparisons/features.md § Harnesses`](../comparisons/features.md) ·
     [`tools/2-harnesses/README.md`](../tools/2-harnesses/README.md) § What we assess here

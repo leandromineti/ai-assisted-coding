@@ -62,6 +62,16 @@ is the harness's job rather than the human's. aider proves the two capabilities 
 independent — you can have an elegant scheduled summarizer and still hand the user a dead
 end.
 
+*Confronted 2026-12-18 ([2026-freehand](../references/papers/2026-freehand.md), a source read; the tool itself is a candidate, not
+ingested): **refines — the policy moves cost, not score.*** The paper's one compaction
+ablation swaps model-edited history for a 90% threshold summarizer inside the same loop:
+score is unchanged on both benchmarks (67.7% vs 67.5%, equivalence certified within ±3 pp;
+56.8% vs 57.1%, not certified), cost rises 18% (p < 0.001) and 5% (p = 0.132) (Table 7,
+Table 13). So H1's reactive compaction is not what costs frontier models points, and who
+triggers it is a cost decision. It also describes a fourth shape the convergent three do
+not cover: overflow handled by neither a loop branch nor the human, because the model
+prunes before it arrives. Author-run, one model, two benchmarks; H1's grade does not move.
+
 **H2. The loop needs an explicit stuck-state policy — and who resolves it is a product
 decision.** *(**contested** since 2026-08-16 — was "convergent on existence, contested on
 resolution; one silence" until codex's absence was verified; see the settlement note
@@ -124,6 +134,14 @@ abstain / 1 bound-only**, and the disagreement's real shape is clearer: the axis
 *detect vs don't* but **what kind of thing the loop is allowed to run out of**
 ([aider](../tools/2-harnesses/aider.md)).
 
+*Confronted 2026-12-18 ([2026-freehand](../references/papers/2026-freehand.md)): **one more abstainer, with a stated rationale and a
+cost figure for the guards.*** Freehand ships no loop detection, no reminders and no
+step cap; total budgets stay with the host (§1). The paper counts what the baselines'
+in-loop interventions do in their logs — 38 to 199 runtime reminders per task in Claude
+Code, an adaptive loop checker from turn 30 in Gemini CLI (§5.3, Table 3) — but runs no
+arm that isolates a loop guard, so it prices the guards' overhead and is silent on
+whether they catch anything. The tally's shape holds; the disagreement stays contested.
+
 **H3. Two chokepoints, not one: shape what the model can see, then gate what it does.**
 *(convergent — the strongest architectural pattern in the set; deepened 2026-07-30)*
 opencode filters the tool list before the model sees it (`visibleTools`) and gates
@@ -159,6 +177,18 @@ chokepoint entirely: no permission system, `bash`/`write`/`edit` dispatch unprom
 a universal — two harnesses ship without it (dsh substituting a compiled sandbox, pi
 substituting nothing). H3 holds as *what the strongest designs do*; it can no longer be
 stated as *what all serious harnesses do*.
+
+*Confronted 2026-12-18 ([2026-freehand](../references/papers/2026-freehand.md)): **contradicted for frontier models, as measured by
+the harness's own authors; consistent with the pi position above.*** Restoring Codex's
+prompt and 22-entry toolset inside an otherwise unchanged one-tool loop lowers score by
+3.8 pp (p = 0.016; 0.064 after correction) and 2.5 pp (p = 0.428) and raises cost 67% and
+52% (Table 7, Table 13). The arm bundles prompt and tools, so it does not say which of
+the two chokepoints costs the points. The same paper shows the first-party harnesses
+winning by 5.1 to 6.7 pp on three lower-tier models (Table 8), which is the
+[SWE-agent](../references/papers/2024-swe-agent.md) result's direction. Read together:
+shaping what the model sees was worth points with 2024 models and with 2026 lower-tier
+ones, and cost points with 2026 frontier ones, on these benchmarks. H3 keeps its
+"position, not universal" status and gains a tier condition it did not have.
 
 **H4. Prompts are versioned data, not string literals.** *(convergent, spans categories 2
 and 4)* opencode imports tool descriptions from `.txt` files; spec-kit's product *is*
@@ -263,6 +293,16 @@ and leaves everything the meter doesn't count unbounded. Worth carrying into any
 harness-vs-harness A/B: a harness that *displays* cost is not a harness that *bounds* it,
 and only the second changes behaviour.
 
+*Confronted 2026-12-18 ([2026-freehand](../references/papers/2026-freehand.md)): **silence, with the reason.*** Freehand is the case
+the last sentence above anticipates turned around: a per-turn footer reports context
+size, tokens, cost and elapsed time *to the model*, and bounds nothing. The paper cannot
+say whether that display changes behaviour, because its only relevant arm removes the
+footer together with the editable transcript (Appendix E). What it does show is models
+pruning more as tasks lengthen with no rule telling them to — 0.2% of tasks on a ~13-turn
+benchmark, 64% on a multi-hour one (Table 9) — which is consistent with a meter steering
+and equally with models managing context unprompted. A meter-only arm is the missing
+measurement.
+
 **H7. Model-agnostic is not prompt-agnostic — you must take a position on model
 divergence, and no position currently has eval backing.** *(contested — five documented
 positions as of 2026-07-30)* Nine full per-model prompts (opencode); one prompt after
@@ -307,6 +347,17 @@ leaderboard configuration runs a `--tries 2` test-feedback loop that **the shipp
 does not have** (`--auto-test` defaults to `False`). So one harness has evidence for its own
 position, on a benchmark it owns, in a configuration that is not its product's default —
 meaningfully more than zero, and considerably less than a settled question.
+
+*Confronted 2026-12-18 ([2026-freehand](../references/papers/2026-freehand.md)): **one eval for the light-prompt side; nothing on
+divergence.*** The same ~200-word prompt runs unchanged on three model families and beats
+each family's first-party harness at the frontier tier (11 of 11 settings, +5.1 pp in
+aggregate, Table 10). That is the first measurement behind continue's bet that the prose
+barely matters, with three limits: the authors ran it, the comparison bundles prompt with
+tools and compaction, and it reverses on lower-tier models (Table 8). It does not test
+whether frontier models *diverge* in what they need, since no arm varies the prompt per
+model. One single-variable result is sharper than the rest: Codex's prompt alone, in
+Freehand's loop, turned 10 of 10 passes on a benign task into 10 of 10 refusals (§5.4).
+Still contested.
 
 **H8. Keep the core a narrow waist; ship capability at the edges as data.**
 *(convergent)* hermes states it outright (every core tool is paid for on every API
@@ -373,6 +424,17 @@ server, no skill, no hook. The other narrow-waist harnesses would have survived 
 event with their capability surface intact.
 
 *Confronted 2026-11-10 (the four 2026-11 reads, dated under the decision table) — **silence on the surface-versus-core test; one data point on the surface side.*** Verdict: silence, noted. The 2026-08-18 tension note asks whether an absorbed mechanism arrives as a hook surface or as core loop policy. The four reads are of memory vendors, not harnesses, so none of them reads how a harness absorbs a mechanism. They do show what the vendors ride: the harness's hook surface, with agentmemory's registration files listing 12 events for Claude Code and 6 for Codex ([agentmemory](../tools/5-memory/agentmemory.md), § Capture, hook inventory) and ai-memory's installer writing Claude Code's 10 registered events (`render_shared.rs:44-58`, the report's `harness_installer` cell). A consumed surface is the waist-shaped half; the harness-native auto-memory that MemPalace's strings tell the agent not to use is the core-growth half, and the reads show both shapes present at once. The test stays recorded, not resolved, and H8 stays **convergent**; its grade does not move.
+
+*Confronted 2026-12-18 ([2026-freehand](../references/papers/2026-freehand.md)): **first measurement for the narrow waist, and a
+correction to what "narrow" buys.*** One tool against 4 to 34 (Table 1) wins at the
+frontier tier. But the paper's own minimal baselines lose to it: mini-swe-agent, also one
+bash tool, trails by 3.5 pp at 30% higher cost with a fixed 30 s timeout that interrupts
+38 of 63 tasks, and a single-bash DeepSeek Harness variant trails by 2.5 pp on the same
+benchmark (Table 17, §5.4). The authors' reading is that the lever is which decisions the model holds (command
+duration, its own history, a resource meter), not the size of the core. That fits the
+test recorded above: each of Freehand's absences has a named destination, the model. It
+is silent on "capability at the edges as data", since Freehand ships no extension surface
+in the paper's account. H8 stays **convergent**; its grade does not move.
 
 ## Category 3 — execution-environment design *(renumbered from 5 per ADR-0007)*
 
@@ -574,6 +636,16 @@ run anywhere in its skills, personas or standards). Its launch post states the o
 expects ("for the AI to correctly produce the code you wanted the first time"), and nothing it
 ships measures that. No experiment ran.
 → [elephant-goldfish-model](../tools/4-workflow-frameworks/elephant-goldfish-model.md) § What it means for conclusion 6
+
+*Confronted 2026-12-18 ([2026-freehand](../references/papers/2026-freehand.md)): **the tier condition, measured independently in
+category 2.*** No experiment of ours ran. On Terminal-Bench 4 the first-party
+harnesses lead a one-tool harness by 5.1 to 6.7 pp on three lower-tier models and trail
+it by 2.5 to 7.6 pp on three frontier ones, with a significant pooled interaction
+(+11.0 pp, 95% CI +3.7 to +18.6; Table 14). That is exp-03's sign change for instruction
+files, found for harness presets by other authors on other tasks. Two cautions: the
+paper's lower tier includes Sonnet 5.5, the tier above the one that absorbed our
+instruction, so the crossover belongs to the task and not to a model name; and the
+GPT-6 family's interaction alone sits at p = 0.053.
 
 **F3. Fresh context per stage works as a refinement funnel — but only if the return
 path is compact.** *(convergent, with the boundary condition observed in both

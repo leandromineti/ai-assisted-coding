@@ -4,11 +4,11 @@
 <!-- Edit the frontmatter of the notes in references/papers/ or
      references/cards/, then re-run the script. -->
 
-Every source with a note. **Papers** (26) below, grouped by kind, then
+Every source with a note. **Papers** (27) below, grouped by kind, then
 **vendor model cards** (6) — a separate half because a card is not
 literature: it has no `read_depth` to declare, and it is rewritten in place at one
 URL, so each card note carries the archive snapshot its quotes rest on (ADR-0034).
-Newest retrieved: `2026-11-10`.
+Newest retrieved: `2026-12-18`.
 
 `read` is the honesty column, mirroring `depth` in [`../comparisons/tools.md`](../comparisons/tools.md): **full** means the paper was read end to end; **extract** means a tool answered questions against it and nobody read the whole thing; **abstract** means only the abstract; **unread** means the source is recorded as a lead and nothing in this repo may cite it. `build-refs-index.py --check` fails if an `unread` source is cited anywhere.
 
@@ -42,6 +42,7 @@ Newest retrieved: `2026-11-10`.
 |---|---|---|---|---|---|---|---|
 | [2024-swe-agent](papers/2024-swe-agent.md) | 2024 | NeurIPS 2024 | ✓ | full | 1639 (161 influential) | `conclusion-8`, `exp-03`, `taxonomy`, `metrics`, `design-principles` | the academic origin of this repo's category-2 premise — the interface between agent and computer is a measurable capability layer, worth +64% relative over a bare shell with the SAME model; its ablation table is the earliest measured H3 evidence we hold (visibility shaping and execution gating each buy points), and its iterative-search result proves interfaces can SUBTRACT (worse than no tool at all); peer-reviewed, 2,294-instance scale |
 | [2025-agent-frameworks-eval](papers/2025-agent-frameworks-eval.md) | 2025 | arXiv preprint (ACM template, "publication date November 2025", no venue named — v1 2025-11-02) | ✗ | full | 6 (0 influential) | `conclusion-6`, `conclusion-8`, `conclusion-11`, `exp-03`, `metrics` | does NOT preempt exp-03 — no framework-less control anywhere in its 7×3 grid, which is exactly our question; corroborates the ceremony-is-cost decomposition at framework scale (single-agent beats multi-agent on all three tasks, 'specialized tools > more agents'); its correction-rate metric is worth borrowing WITH its own caveat (zero corrections = no self-monitoring, not efficiency); several internal inconsistencies between abstract, tables, and answer boxes — cite tables, not prose |
+| [2026-freehand](papers/2026-freehand.md) | 2026 | arXiv preprint | ✗ | full | 3 (0 influential) | `conclusion-2`, `conclusion-12`, `conclusion-16`, `conclusion-23`, `design-principles`, `taxonomy`, `category-2-program`, `codex`, `gemini-cli`, `pi`, `opencode`, `dsh`, `claude-code` | the first same-model harness-swap evaluation this repo holds, and it qualifies conclusion 2 — six tracked harnesses under two frontier models on five benchmarks; a one-tool harness beats every first-party harness in 11 of 11 settings (+5.1 pp, 45% cheaper) and loses to them on three lower-tier models, independent support for conclusion 12's tier absorption; author-run throughout, only 4 of 11 per-setting wins survive correction, so the aggregate is the claim |
 | [2026-spec-kit-agents](papers/2026-spec-kit-agents.md) | 2026 | arXiv preprint | ✗ | full | 4 (0 influential) | `conclusion-6`, `exp-03`, `spec-kit` | closest prior art to exp-03 — ablates grounding vs validation at n=128, but its own blinded human check contradicts its LLM-judge headline, and the agent was MiniMax-M2.5 |
 
 ## method
@@ -67,7 +68,7 @@ Newest retrieved: `2026-11-10`.
 |---|---|---|---|---|---|---|---|
 | [2026-from-prompt-to-process](papers/2026-from-prompt-to-process.md) | 2026 | arXiv preprint | ✗ | full | 0 (0 influential) | `conclusion-7`, `conclusion-6`, `taxonomy`, `gsd-core`, `spec-kit`, `openspec`, `bmad-method`, `methodology-8` | independent convergence on conclusion 7 from docs only — and its GSD validation score of 0 is contradicted by our exp-01 run, which is rule 8 earning its keep |
 
-**26 papers** — 15 full · 5 extract · 6 abstract.
+**27 papers** — 16 full · 5 extract · 6 abstract.
 
 ## Vendor model cards
 

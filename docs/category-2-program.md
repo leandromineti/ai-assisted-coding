@@ -50,6 +50,11 @@ patch *tooling*, not reasoning, and single-agent beat multi-agent on all its tas
 Meanwhile our own category-2 baseline (Claude Code) has never been the varied factor in
 any experiment here — we have been measuring the small lever while holding the big
 one constant, and the big one is uncharacterized.
+*Updated 2026-12-18:* the +64% is a 2024-tier figure. With 2026 frontier models held
+fixed, [2026-freehand](../references/papers/2026-freehand.md) measured a one-tool harness
+**+5.1 pp** ahead of each model's first-party harness at 45% lower cost, and 5.1 to 6.7 pp
+behind on three lower-tier models. The lever is still at category 2; its sign now
+depends on the tier. Author-run, unreproduced.
 
 **4. Where framework effects are real, they are in artifacts, not code.** exp-02's
 P1/P2 dissociation: materially better *written requirements* on every rubric item,
@@ -70,6 +75,15 @@ Three measurement tracks and a standing rule (backlog detail in issue #17):
    questions: driving a second harness headless under the enforced network condition;
    extracting comparable cost/transcripts; the confound that harnesses embed different
    default prompts (that *is* part of the treatment, and must be declared as such).
+   **Precedent and power bound (2026-12-18).**
+   [2026-freehand](../references/papers/2026-freehand.md) is this track run at scale by
+   others: pinned harness versions, shared containers and verifiers, the task as the
+   statistical unit. Its own numbers bound ours. A harness effect of about 5 pp was
+   resolved per setting only at 105 tasks or more; at 63 and 70 tasks the score interval
+   was ±7.3 and ±9.1 pp (its Appendix G.3). The bundle's run-to-run band here is 7–14
+   of 23 (conclusion 12), wider than the effect the paper reports, so a harness A/B on
+   this rig cannot rank harnesses. If it runs, it runs as a probe of mechanism: what
+   one harness does to one trajectory that another does not.
 2. **Variance atlas** — bundle noise as a first-class measurement: score distributions
    per task, per tier, per harness. Seed capital already paid for: tarpeek Sonnet n=5,
    tarpeek Haiku n=5 (known-groups), logpeek Haiku n=5, logpeek Sonnet n=3

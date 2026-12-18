@@ -140,7 +140,7 @@ name suggests: a storage-neutral parent/child topology store for thread-spawned 
 | Autonomous two-phase memory pipeline (stable, default-off) | Convergent with hermes' learning loop — see Surprises 3 |
 | ~~104~~ **102** feature flags (`^    FeatureSpec {` entries; "104" also counted the struct declaration and a fn signature — corrected 2026-09-24; 149 at rust-v0.156.1) with staged rollout (`Stable`/`UnderDevelopment`/`Removed`) | Distinctive — vendor product discipline in an open repo |
 | App-server protocol + daemon + SDK (harness as a service) | Distinctive |
-| Model-queryable context economics (`get_context_remaining`, `new_context_window` tools) | **Unique in this set** |
+| Model-queryable context economics (`get_context_remaining`, `new_context_window` tools; behind the opt-in `token_budget` feature, off by default) | **Unique in this set** |
 | MCP client + server, skills, hooks, plan tool, subagents | Table stakes by mid-2026 |
 
 ## Stack & repo shape
@@ -196,7 +196,13 @@ tools. Termination (`turn.rs:430–560`, verified at the branch sites):
 - **Compaction is a loop outcome** (third convergent instance of design-principle H1):
   `token_limit_reached` → `run_auto_compact(…, CompactionPhase::MidTurn)` → `continue`.
   There's also *pre-sampling* compaction before the turn starts, and the model itself
-  can request a fresh window via the `new_context_window` tool.
+  can request a fresh window via the `new_context_window` tool — **when the opt-in
+  `token_budget` feature is on**: the tool is registered only under
+  `features.enabled(Feature::TokenBudget)` (`core/src/tools/spec_plan.rs:1162-1165`;
+  `UnderDevelopment`, `default_enabled: false`, `features/src/lib.rs:1672-1677`, both at
+  `b412ff32c4`). Gate stated 2026-12-18, after
+  [2026-freehand](../../references/papers/2026-freehand.md)'s audit listed it as off by
+  default and this prose did not say so.
 - Mid-turn **steering** via an input queue drained between steps (deferred right after
   turn start and after auto-compact so continuations aren't hijacked).
 
@@ -227,7 +233,8 @@ freshness both, paid for in machinery and history growth. AGENTS.md is collected
 root-down per directory (`agents_md.rs`) — and *only* AGENTS.md: no CLAUDE.md, no
 `.cursorrules` (the inverse of hermes' read-everyone's-files posture). Memories, when
 enabled, inject with **citations** (`memories/read`), and the model can interrogate its
-own budget via `get_context_remaining`.
+own budget via `get_context_remaining` (same `token_budget` gate as `new_context_window`,
+off at the shipped default).
 
 Compaction is a subsystem, not a function: `compact.rs` plus remote variants
 (`compact_remote_v2`), a token-budget module, model fallback, and rollout truncation —
@@ -309,7 +316,9 @@ the zero-marginal-cost end real. The cloud sibling meters separately.
    *flag list* is a roadmap leak (chronicle, realtime, personality).
 5. **The model manages its own context window** — `get_context_remaining` and
    `new_context_window` as tools. Context economics promoted from harness-internal
-   bookkeeping to model-visible affordances.
+   bookkeeping to model-visible affordances. *Qualified 2026-12-18:* both tools sit
+   behind the `token_budget` feature, `UnderDevelopment` and off by default at this pin
+   (`spec_plan.rs:1162-1165`), so this is a built option, not the shipped behaviour.
 6. **PTC convergence with a security twist**: hermes and codex independently built
    "model writes code that calls tools" (hermes: Python over UDS/file RPC, iterations
    refunded; codex: JS in embedded V8 *with the V8 sandbox on*). Two instances make

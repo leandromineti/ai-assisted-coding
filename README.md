@@ -136,7 +136,7 @@ to a note. Revised when evidence moves. Headlines here; the full text, with the
 evidence links, is [`docs/conclusions.md`](docs/conclusions.md)._
 
 1. **"The models have converged" is contested by the people best placed to know** (2026-07-28)
-2. **No public benchmark isolates model from harness** (2026-07-28)
+2. **No public benchmark isolates model from harness** (2026-07-28; qualified 2026-12-18 by one published same-model harness-swap study)
 3. **The extensions bucket (category 6; numbered 5 until the 2026-08-22 split) is "MCP plus vendor features," so far** (2026-07-28)
 4. **Structural completeness does not predict runtime correctness** (2026-07-28, from llm-coding-benchmark's data)
 5. **Reading source beats reading marketing, quickly** (2026-07-28)

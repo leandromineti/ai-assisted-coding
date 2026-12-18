@@ -115,6 +115,10 @@ for error recovery (§2).
 - 2024 models (GPT-4 Turbo, Claude 3 Opus) — absolute numbers are two model
   generations stale; the *deltas* between interface variants are the durable part,
   and even those could compress as models get better at raw shells.
+  *Came due 2026-12-18:* [2026-freehand](2026-freehand.md) holds 2026 models fixed and
+  finds a one-tool shell harness ahead of six tool-rich ones at the frontier tier
+  (+5.1 pp against first-party harnesses, author-run) and behind them on three
+  lower-tier models. The +64% here is a 2024-tier result; cite it with its tier.
 - Ablations are n=300 (Lite), single run per cell — the 6-run variance study
   (σ≈0.49) suggests cell differences under ~1pp are noise; the headline ablation
   gaps (3–7.7pp) clear that bar.

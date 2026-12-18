@@ -172,7 +172,7 @@ distributed category-3 entities (see the scope note in
 ## Candidates
 
 Sighted-but-not-ingested harnesses live in the cross-category
-[candidates ledger](../candidates.md) — three today: ZCode, kimi-code, and orca. **cecli** (added 2026-08-27 as the set's first *succession* case) left it by promotion on 2026-09-09 — [survey report](cecli.md). qwen-code was the ledger's first entry (2026-08-18) and left it by promotion on 2026-08-27, which is what promotion means (ADR-0031): the report supersedes the row.
+[candidates ledger](../candidates.md) — five on 2026-12-18: ZCode, kimi-code, orca, letta-code, and Freehand. **cecli** (added 2026-08-27 as the set's first *succession* case) left it by promotion on 2026-09-09 — [survey report](cecli.md). qwen-code was the ledger's first entry (2026-08-18) and left it by promotion on 2026-08-27, which is what promotion means (ADR-0031): the report supersedes the row.
 
 ## What actually differentiates a harness
 
