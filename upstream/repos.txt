@@ -109,6 +109,7 @@
 # succession fork, read at survey depth for one question — does it keep aider's ranked-index
 # context-assembly bet (conclusion 17) or drift toward tool dispatch?
 2|cecli|https://github.com/cecli-dev/cecli
+2|freehand|https://github.com/microsoft/FreeHand
 # MemPalace, added 2026-11-04 — Phase 15 (v4.0 memory re-assessment) clone for the MemPalace
 # deep dive; a blobless clone made by hand with the sync script's flag, not by running the
 # script. Detached on purpose at release tag v3.11.0, peeled commit

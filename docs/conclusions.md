@@ -846,14 +846,19 @@ an assertion, and a finding that changed no note is an anecdote (methodology rul
     background token bill no list price names. And the near-universal shape means the
     real design positions live in the *stack and its defaults*, which is exactly the
     per-mechanism fact the cells' comments carry and the enum deliberately does not.
-    **A counter-instance is sighted, not settled (2026-12-18).** Freehand, a candidate in
-    [`tools/candidates.md`](../tools/candidates.md), is described by its paper as having
-    no harness-run compaction: the model edits its own history. No cell exists until it
-    is read at a pin, so the count above stands. The same paper's one ablation prices the
-    second implication: a 90% threshold summarizer in place of model-edited history cost
+    **The apparent counter-instance compacts too (2026-12-18).** Freehand's paper describes
+    a harness with no compaction of its own, where the model edits its history. Read at
+    `v0.1.5`, it ships an LLM summarizer that runs by default when context passes the
+    window minus 16,384 tokens and on any overflow error, with its compaction setting
+    off (`agent.py:1397-1400`, `1724-1727`); the proactive half arrived in the release
+    cut the day of the paper's second version. `llm-summarize` is now in 12 of 12
+    settled cells, and `none` still has zero instances. What Freehand adds is a second
+    path beside the summarizer that no other cell records: model-edited history, on by
+    default, observed in a run probe. The same paper's one ablation prices the second
+    implication above: a 90% threshold summarizer in place of model-edited history cost
     18% more on one benchmark (p < 0.001) and 5% on another (p = 0.132) at unchanged
-    score. [`references/papers/2026-freehand.md`](../references/papers/2026-freehand.md) ·
-    [issue #60](https://github.com/leandromineti/ai-assisted-coding/issues/60) →
+    score. [freehand](../tools/2-harnesses/freehand.md) ·
+    [`references/papers/2026-freehand.md`](../references/papers/2026-freehand.md) →
     [ADR-0055](../adrs/0055-context-assembly-group.md) ·
     [`comparisons/features.md § Harnesses`](../comparisons/features.md) ·
     [`tools/2-harnesses/README.md`](../tools/2-harnesses/README.md) § What we assess here

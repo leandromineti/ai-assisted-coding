@@ -194,6 +194,26 @@ No prompt rule says when to prune.
   [issue #59](https://github.com/leandromineti/ai-assisted-coding/issues/59); the
   Freehand ingest is [issue #60](https://github.com/leandromineti/ai-assisted-coding/issues/60).
 
+## The shipped product (added 2026-12-18, after the deep-dive)
+
+[`tools/2-harnesses/freehand.md`](../../tools/2-harnesses/freehand.md) reads the
+software at `v0.1.5`, the release cut the day of this paper's second version. Three
+things a reader of the paper should carry:
+
+- The evaluated version cannot be identified. The paper names none, and the public
+  history starts with a squashed import on 2026-12-01.
+- The benchmark path at the pin matches Appendix B except in two places: the `bash`
+  schema has a third, required `description` parameter with 984 bytes of instruction
+  (present in `v0.1.0`), and a provider overflow error triggers one LLM summarization
+  (also in `v0.1.0`). Table 1's "~0.35K" static prefix was not reproduced: prompt plus
+  tool schema measured 2,875 bytes on the wire.
+- The product path differs more: a default-on summarizer at the window's edge since
+  0.1.5, a longer prompt and timed reminders in interactive sessions, a 1,000-turn cap.
+
+None of this touches the paper's measurements, which were taken on whatever version was
+run. It does mean "Freehand" names two things, and the harness a reader can install
+today decides more than the one described.
+
 ## Limits
 
 - **Author-run, every arm.** The authors built one arm and configured the other six.

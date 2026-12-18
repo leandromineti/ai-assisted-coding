@@ -71,6 +71,12 @@ Table 13). So H1's reactive compaction is not what costs frontier models points,
 triggers it is a cost decision. It also describes a fourth shape the convergent three do
 not cover: overflow handled by neither a loop branch nor the human, because the model
 prunes before it arrives. Author-run, one model, two benchmarks; H1's grade does not move.
+*Source read the same day ([freehand](../tools/2-harnesses/freehand.md), `v0.1.5`):* the "fourth shape" is not what ships.
+Overflow is a branch in Freehand's loop like the convergent three: a provider overflow
+error triggers one forced summarization and a retry (`agent.py:1724-1727`), and since
+0.1.5 a summarizer also runs ahead of the window's edge with compaction switched off
+(`agent.py:1397-1400`). Freehand is a fourth convergent instance of H1 as stated, with
+model-edited history layered on top.
 
 **H2. The loop needs an explicit stuck-state policy — and who resolves it is a product
 decision.** *(**contested** since 2026-08-16 — was "convergent on existence, contested on
@@ -141,6 +147,14 @@ in-loop interventions do in their logs — 38 to 199 runtime reminders per task 
 Code, an adaptive loop checker from turn 30 in Gemini CLI (§5.3, Table 3) — but runs no
 arm that isolates a loop guard, so it prices the guards' overhead and is silent on
 whether they catch anything. The tally's shape holds; the disagreement stays contested.
+*Source read the same day ([freehand](../tools/2-harnesses/freehand.md), `v0.1.5`):* confirmed as an abstainer, with one
+qualification. No loop or repeat-call detection exists (grep in the report), and the
+contributor rules forbid adding one. But interactive sessions inject a timed reminder
+when the model has been silent for 5 responses or 60 seconds (`progress.py:18-24`), on by
+default: a nudge about talking to the person, not about being stuck. The tally above,
+last stated over six harnesses, becomes **3 guard / 3 abstain / 1 bound-only** over the
+seven that have confronted this principle; later reads that did not confront it are not
+counted.
 
 **H3. Two chokepoints, not one: shape what the model can see, then gate what it does.**
 *(convergent — the strongest architectural pattern in the set; deepened 2026-07-30)*
@@ -302,6 +316,12 @@ pruning more as tasks lengthen with no rule telling them to — 0.2% of tasks on
 benchmark, 64% on a multi-hour one (Table 9) — which is consistent with a meter steering
 and equally with models managing context unprompted. A meter-only arm is the missing
 measurement.
+*Source read the same day ([freehand](../tools/2-harnesses/freehand.md), `v0.1.5`):* the product does bound, and keeps it from
+the model. Headless runs ship `max_turns: 1000` and an optional `max_cost_usd`
+(`agent.py:215-216`); neither value appears in the status line, the cost cap cannot fire
+for a model with no known price, and a run stopped by either exits 0. So the meter the
+model reads and the limits that stop it are two separate instruments, which is this
+principle's "choose knowingly" left unchosen.
 
 **H7. Model-agnostic is not prompt-agnostic — you must take a position on model
 divergence, and no position currently has eval backing.** *(contested — five documented
@@ -435,6 +455,14 @@ duration, its own history, a resource meter), not the size of the core. That fit
 test recorded above: each of Freehand's absences has a named destination, the model. It
 is silent on "capability at the edges as data", since Freehand ships no extension surface
 in the paper's account. H8 stays **convergent**; its grade does not move.
+*Source read the same day ([freehand](../tools/2-harnesses/freehand.md), `v0.1.5`):* the silence is filled, and it confirms.
+The core is one tool and stays one tool when capability is added: MCP servers are
+reached through a command-line client from bash and never mounted as tool schemas
+(`mcp.py:3-5`), skills are listed by name with bodies read on demand, hooks are user
+config. That is "capability at the edges as data" in its strictest form yet. The
+counter-movement is inside the waist: the single tool's schema carries a required
+`description` parameter with 984 bytes of instruction, so the waist is narrow in count
+and no longer minimal in content.
 
 ## Category 3 — execution-environment design *(renumbered from 5 per ADR-0007)*
 

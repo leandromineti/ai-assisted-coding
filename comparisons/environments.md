@@ -14,6 +14,7 @@ Cells: **✓** verified · **·** not yet checked. Same discipline as the featur
 | [aider](../tools/2-harnesses/aider.md) | 2 | ✓ | · | ✓ | · | · |
 | [codex](../tools/2-harnesses/codex.md) | 2 | ✓ | · | · | · | **internalize** |
 | [dsh](../tools/2-harnesses/dsh.md) | 2 | ✓ | · | · | ✓ | **internalize** |
+| [freehand](../tools/2-harnesses/freehand.md) | 2 | ✓ | ✓ | · | · | · |
 | [gemini-cli](../tools/2-harnesses/gemini-cli.md) | 2 | ✓ | ✓ | ✓ | · | **internalize** |
 | [hermes-agent](../tools/2-harnesses/hermes-agent.md) | 2 | ✓ | · | ✓ | ✓ | **bind** |
 | [opencode](../tools/2-harnesses/opencode.md) | 2 | ✓ | · | · | · | · |
@@ -23,4 +24,4 @@ Cells: **✓** verified · **·** not yet checked. Same discipline as the featur
 | [cecli](../tools/2-harnesses/cecli.md) | 2 | ✓ | · | · | · | · |
 | [claude-code](../tools/2-harnesses/claude-code.md) | 2 | ✓ | ✓ | · | ✓ | **bundle** |
 
-**11 of 56 reports declare `environments:`.**
+**12 of 57 reports declare `environments:`.**
